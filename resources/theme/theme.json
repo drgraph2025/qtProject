@@ -1,0 +1,29 @@
+{
+    "Office2016Color": {
+        "color": {
+            "window_title": "#EEEEEE // 窗口标题颜色",
+            "window_system_button": "#EEEEEE // 窗口系统按钮颜色",
+            "ribbon_bg": "#0173C7 // Ribbon区域背景颜色",
+            "ribbon_file_bg": "transparent // Ribbon的backStageView标题背景颜色，其标题名常为File",
+            "ribbon_tab_bar": "#FF5555 // Ribbon的当前Tab，其下用横条表示激活",
+            "ribbon_tab_text": "#EEEEEE // Ribbon的Tab的文字颜色",
+            "ribbon_tab_text_active": "#333333 // Ribbon的当前Tab的文字颜色",
+            "ribbon_toolbar_bg": "#F1F1F1 // Ribbon的Toolbar背景颜色",
+			"ribbon_gallery_bg": "#F6F7F8 // Ribbon的Gallery背景颜色",
+
+            "tv_select_bg": "lightblue // 树视图的选中项背景颜色",
+            "tv_bg": "#FFFFFF // 树视图的背景颜色",
+            "tv_odd_bg": "#EEEEEE // 树视图的奇数行背景颜色",
+
+            "button_down_bg": "#1183D7 // 按钮按下时的背景颜色",
+            "button_hover_bg": "#2193E7 // 按钮悬停时的背景颜色",
+            "text_bg": "transparent // 文本的背景颜色"
+        },
+        "font": {
+
+        },
+        "animation": {
+
+        }
+    }
+}

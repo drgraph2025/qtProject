@@ -1,0 +1,55 @@
+# 编译输出目录
+output/
+build/
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+
+# 日志文件
+*.log
+*.log.*
+
+# 二进制文件
+*.exe
+*.dll
+*.lib
+*.o
+*.so
+*.dylib
+
+# 压缩文件
+*.rar
+*.zip
+*.tar.gz
+*.7z
+
+# IDE相关文件
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+*~
+.vscode/
+
+# 操作系统相关文件
+.DS_Store
+Thumbs.db
+
+# Qt相关文件
+*.moc
+*.qrc
+*.qmake.stash
+moc_
+ui_
+qrc_
+Makefile
+
+# 备份文件
+*.*~\n*~\n*.bak
+*.backup
+*.old
