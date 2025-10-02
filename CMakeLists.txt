@@ -189,6 +189,7 @@ qt_add_qml_module(${PROJECT_NAME}
         qml/Ribbon/RibbonWindow.qml
         qml/Ribbon/Ribbon.qml
         qml/Ribbon/DrText.qml
+        qml/Ribbon/DrTextInput.qml
         qml/Ribbon/DrIcon.qml
         qml/Ribbon/DrScrollBar.qml
         qml/Ribbon/InnerTextArrow.qml

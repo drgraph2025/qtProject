@@ -210,37 +210,35 @@ RibbonWindow {
             }
         ]
     }
+    Rectangle {
+        id: textInput
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            DrTextInput {            
+                text: "Hello World"
+                fontColor: 'black'
+                font.pixelSize: 30
+            }
+            // TextEdit示例
+            TextEdit {
+                width: 200
+                height: 100
+                text: "多行文本编辑"
+                wrapMode: TextEdit.WrapAnywhere
+            }
 
-    // Item {
-    //     id: container
-    //     Rectangle {
-    //         anchors.top: parent.top
-    //         anchors.left: parent.left
-    //         anchors.right: parent.right
-    //         height: 40
-    //         RowLayout {
-    //             anchors.fill: parent
-    //             spacing: 5
-    //             Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
-    //             DrIcon {    // src
-    //                 id: iconTest
-    //                 Layout.leftMargin: parent.spacing
-    //                 src: "780.svg"  // DrTextIcon.FileSearchOutlined // "qrc:/DrGraph/resources/ images/huskarui_icon.svg"  // "780.svg" //
-    //                 iconSize: 16 
-    //                 width: iconSize
-    //                 height: iconSize
-    //             }
-    //             DrText {
-    //                 id: drText
-    //                 text: "Hello DrUI!"
-    //             }
-    //             Item {  // 弹性空间 - 将title推到中间
-    //                 Layout.fillWidth: true
-    //             }           
-                
-    //         }
-    //     }
-    // }
+            // TextArea示例
+            TextArea {
+                width: 200
+                height: 100
+                placeholderText: "请输入内容..."
+                textFormat: TextEdit.AutoText
+                autoScroll: true
+            }
+        }
+    }
+    
 
     DrTreeView {
         viewType: DrTreeView.View_File
@@ -419,7 +417,8 @@ cpp
         }
         docksite.setParent(treeView, "panel_navigator")
         docksite.setParent(output, "panel_output")
-        // docksite.setParent(container, "panel_center")
+        docksite.setParent(textInput, "panel_center")
+        // textInput.anchors.fill: undefined
         // icon.iconUrl = "659.svg"; 
     }
 
