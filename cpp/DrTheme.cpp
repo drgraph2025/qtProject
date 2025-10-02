@@ -1155,13 +1155,15 @@ void DrThemePrivate::reloadSkin()
     auto __font__ = m_skinObject["font"].toObject();
     auto __animation__ = m_skinObject["animation"].toObject();
 
-    for (auto it = __color__.constBegin(); it != __color__.constEnd(); it++)
+    ITER_C(__color__)
     {
         QString str = it.value().toString();
         if (str.contains("//"))
             str = str.split("//")[0].trimmed();
         q->mColor[it.key()] = QColor(str);
     }
+    ITER_C(__font__)
+        q->mFont[it.key()] = it.value().toVariant();    
 }
 /*!
  * \brief 重新加载索引主题配置，解析并应用颜色和样式设置。

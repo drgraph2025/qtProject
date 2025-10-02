@@ -282,6 +282,6 @@ private:                                                        \
 //     type m##varName;
 
 #define ITER(items) for(auto it = items.begin(); it != items.end(); it++)
-#define ITER_C(items) for(auto it = items.cbegin(); it != items.cend(); it++)
+#define ITER_C(items) for(auto it = items.constBegin(); it != items.constEnd(); it++)
 #define ITER_R(items) for(auto it = items.rbegin(); it != items.rend(); it++)
 #endif // DRMACROS_H

@@ -212,33 +212,80 @@ RibbonWindow {
     }
     Rectangle {
         id: textInput
+        anchors.fill: parent
         ColumnLayout {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            DrTextInput {            
+            anchors.fill: parent
+            spacing: 10 // 添加间距
+            DrTextInput {   
+                Layout.fillWidth: true
+                autoHeight: true
                 text: "Hello World"
                 fontColor: 'black'
-                font.pixelSize: 30
+                font.pixelSize: 50
             }
-            // TextEdit示例
-            TextEdit {
-                width: 200
-                height: 100
-                text: "多行文本编辑"
-                wrapMode: TextEdit.WrapAnywhere
-            }
-
-            // TextArea示例
-            TextArea {
-                width: 200
-                height: 100
+            DrTextArea {
+                id: textArea
+                Layout.fillWidth: true
+                Layout.fillHeight: true // DrTextArea自动填充剩余空间
                 placeholderText: "请输入内容..."
-                textFormat: TextEdit.AutoText
-                autoScroll: true
+                textFormat: Text.RichText // 设置为富文本格式
+                // 使用HTML标签设置文本颜色和格式的示例
+                text: `<h2>富文本格式示例</h2>
+<p><font color="red">红色文本</font></p>
+<p><font color="blue">蓝色文本</font></p>
+<p><font color="green">绿色文本</font></p>
+<p><font size="10">小字号文本</font></p>
+<p><font size="16">中字号文本</font></p>
+<p><font size="24">大字号文本</font></p>
+<p><b>粗体文本</b></p>
+<p><i>斜体文本</i></p>
+<p><u>下划线文本</u></p>
+<p><b><i><font color="purple" size="18">粗斜体紫色大文本</font></i></b></p>
+<p>这是一个<a href="https://example.com">超链接</a></p>
+<ul>
+  <li>列表项1</li>
+  <li>列表项2</li>
+  <li>列表项3</li>
+</ul>
+<p>可以使用CSS样式: <span style="color:orange; font-family:Arial; font-weight:bold;">橙色Arial粗体文本</span></p>`
             }
         }
     }
     
+    Component.onCompleted: {
+        mainWindow.addLog('程序开始', 'warning')
+
+        var fontFamilies = Qt.fontFamilies();
+        for (var i = 0; i < fontFamilies.length; i++) {
+            if (fontFamilies[i].toLowerCase().includes("icon") || 
+                fontFamilies[i].toLowerCase().includes("drui")) {
+                mainWindow.addLog(`Found potential icon font: ${fontFamilies[i]}`, 'info');
+            }
+        }
+        docksite.setParent(treeView, "panel_navigator")
+        docksite.setParent(output, "panel_output")
+        docksite.setParent(textInput, "panel_center")
+        // textInput.anchors.fill: undefined
+        // icon.iconUrl = "659.svg"; 
+    }
+
+    Flickable { 
+        id: output         
+        interactive: false  // 禁用内容区域的拖动功能
+        // contentHeight: outputTextArea.paintedHeight
+        property var lines: []
+        property alias text: outputTextArea.text
+
+        DrTextArea {
+            id: outputTextArea
+            anchors.fill: parent
+            textFormat: TextEdit.RichText
+            font {
+                family: DrTheme.Primary.fontPrimaryFamily
+                pixelSize: DrTheme.Primary.fontPrimarySize + 2
+            }
+        }
+    }
 
     DrTreeView {
         viewType: DrTreeView.View_File
@@ -279,168 +326,8 @@ cpp
     InnerBorder.h
     DrTextIcon.cpp
     DrTextIcon.h
-    DrTextIcon.FileSearchOutlined.cpp
-`
-        // items: {
-        //     "text": "qml",
-        //     "items": [
-        //         {
-        //         "text": "Ribbon",
-        //         "items": [
-        //             {
-        //             "text": "DockPanel.qml"
-        //             },
-        //             {
-        //             "text": "DockSite.qml"
-        //             },
-        //             {
-        //             "text": "DrButton.qml"
-        //             },
-        //             {
-        //             "text": "DrIcon.qml"
-        //             },
-        //             {
-        //             "text": "DrScrollBar.qml"
-        //             }
-        //         ]
-        //         }
-        //     ]
-        //     }
-        // anchors.fill: parent
-        // clip: true
+    DrTextIcon.FileSearchOutlined.cpp`
     }
-    // TreeView {
-    //     id: treeView
-    //     anchors.fill: parent
-    //     anchors.margins: 10
-    //     clip: true
-
-    //     selectionModel: ItemSelectionModel {} // 选择模型 - 用于处理节点的选择状态管理
-
-    //     model: TreeModel { // 数据源 - 提供树形结构的数据模型（此处使用TreeModel）   
-    //         items: '{"text":"Root","items":[{"text":"Child 1","items":[{"text":"Child 1-1"},{"text":"Child 1-2"}]},{"text":"Child 2"}]}'
-    //     }
-
-    //     delegate: TreeViewDelegate { // 委托组件 - 定义每个树节点的外观与交互行为 - 包括：背景颜色控制、展开指示器、文本内容显示及点击事件处理
-    //         id: viewDelegate
-    //         readonly property real _padding: 0
-    //         readonly property real szHeight: contentItem.implicitHeight * 2
-
-    //         /// 根据内容自动计算委托尺寸
-    //         implicitWidth: parent.width // _padding + contentItem.x + contentItem.implicitWidth + _padding
-    //         implicitHeight: szHeight
-
-    //         background: Rectangle { // 背景定义 - 控制每行的背景色和选中效果
-    //             id: background
-    //             anchors.fill: parent
-    //             color: { // 动态背景颜色逻辑
-    //                 if (viewDelegate.model.row === viewDelegate.treeView.currentRow) {
-    //                     return Qt.lighter(palette.highlight, 1.2)
-    //                 } else {
-    //                     return palette.base
-    //                     // if (viewDelegate.treeView.alternatingRows && viewDelegate.model.row % 2 !== 0) {
-    //                     //     return (Application.styleHints.colorScheme === Qt.Light) ?
-    //                     //                 Qt.darker(palette.alternateBase, 1.25) :
-    //                     //                 Qt.lighter(palette.alternateBase, 2.)
-    //                     // } else {
-    //                     //     return palette.base
-    //                     // }
-    //                 }
-    //             }
-    //             Rectangle { // 选中指示器 - 在左侧显示一个垂直彩色条表示当前选中行
-    //                 width: viewDelegate._padding
-    //                 height: parent.height
-    //                 visible: !viewDelegate.model.column
-    //                 color: {
-    //                     if (viewDelegate.model.row === viewDelegate.treeView.currentRow) {
-    //                         return (Application.styleHints.colorScheme === Qt.Light) ?
-    //                                     Qt.darker(palette.highlight, 1.25) :
-    //                                     Qt.lighter(palette.highlight, 2.)
-    //                     } else {
-    //                         return "transparent"
-    //                     }
-    //                 }
-    //             }
-    //         }
-
-    //         indicator: Item {
-    //             id: indicator
-    //             x: viewDelegate.depth * viewDelegate.indentation / 2
-    //             // 调整位置以确保图标居中显示在节点缩进区域
-    //             implicitWidth: viewDelegate.szHeight
-    //             implicitHeight: viewDelegate.szHeight
-    //             visible: viewDelegate.isTreeNode && viewDelegate.hasChildren
-    //             rotation: viewDelegate.expanded ? 90 : 0
-    //             // Rectangle {
-    //             //     anchors.centerIn: parent
-    //             //     width: parent.width
-    //             //     height: parent.height
-    //             //     color: '#eeeeee'
-    //             // }
-    //             TapHandler {
-    //                 onSingleTapped: {
-    //                     let index = viewDelegate.treeView.index(viewDelegate.model.row, viewDelegate.model.column)
-    //                     viewDelegate.treeView.selectionModel.setCurrentIndex(index, ItemSelectionModel.NoUpdate)
-    //                     viewDelegate.treeView.toggleExpanded(viewDelegate.model.row)
-    //                 }
-    //             }
-    //             DrIcon {
-    //                 width: 8
-    //                 height: 8
-    //                 x: parent.width / 2 - width
-    //                 y: parent.height / 2 - height
-    //                 src: "${RES}/images/Arrows/AngleRight_16x16.png"
-    //                 colorIcon: palette.buttonText
-    //             }
-    //         }
-
-    //         contentItem: Label {
-    //             anchors.left: indicator.right
-    //             anchors.leftMargin: 2
-    //             // x: viewDelegate._padding + (viewDelegate.depth + viewDelegate.indentation / 2)
-    //             width: parent.width // - viewDelegate._padding - x
-    //             text: viewDelegate.model.display
-    //             elide: Text.ElideRight
-    //         }
-    //     }
-    // }
-
-    Component.onCompleted: {
-        mainWindow.addLog('程序开始', 'warning')
-
-        var fontFamilies = Qt.fontFamilies();
-        for (var i = 0; i < fontFamilies.length; i++) {
-            if (fontFamilies[i].toLowerCase().includes("icon") || 
-                fontFamilies[i].toLowerCase().includes("drui")) {
-                mainWindow.addLog(`Found potential icon font: ${fontFamilies[i]}`, 'info');
-            }
-        }
-        docksite.setParent(treeView, "panel_navigator")
-        docksite.setParent(output, "panel_output")
-        docksite.setParent(textInput, "panel_center")
-        // textInput.anchors.fill: undefined
-        // icon.iconUrl = "659.svg"; 
-    }
-
-    Flickable { 
-        id: output
-        contentHeight: edit.paintedHeight
-        ScrollBar.vertical: DrScrollBar { } // 垂直滚动条
-        property var lines: []
-        property alias text: edit.text
-
-        TextEdit {
-            id: edit
-            width: parent.width
-            textFormat: TextEdit.RichText
-            wrapMode: TextEdit.Wrap
-            font {
-                family: DrTheme.Primary.fontPrimaryFamily
-                pixelSize: DrTheme.Primary.fontPrimarySize + 2
-            }
-        }
-    }
-
     function addLog(msg, type = "info") {
         if(!output)
             return;
@@ -483,6 +370,7 @@ cpp
         while(output.lines.length > 100)
             output.lines.shift()
         output.text = output.lines.join("<br>")
-        output.contentY = output.contentHeight - output.height
+        // statusBar_brief.text = msg
+        // output.contentY = output.contentHeight - output.height
     }
 }

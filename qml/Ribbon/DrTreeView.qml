@@ -10,19 +10,12 @@ TreeView {
     id: treeView
     anchors.fill: parent
     anchors.margins: 10
-    // clip: true // 启用裁剪以确保内容不会超出可视区域
+    clip: true
+    interactive: true
+    boundsBehavior: Flickable.StopAtBounds  // 禁用回弹效果，保持滚动稳定
+    ScrollBar.vertical: DrScrollBar {
+    }
     
-    // 移除clip以确保背景可见
-    clip: false
-    
-    // // 使用直接的背景矩形，放在TreeView内部
-    // Rectangle {
-    //     id: treeBackground
-    //     anchors.fill: parent
-    //     color: 'lightblue' // DrTheme.Color.tv_bg
-    //     z: -1 // 确保在所有内容之下
-    // }
-
     enum ViewType    // 枚举 - 视图类型 - 自动决定图标
     {
         View_Normal = 0,   // 普通视图

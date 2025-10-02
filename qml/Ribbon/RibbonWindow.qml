@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Layouts
 import DrGraph
 import "./utils.js" as Utils
 
@@ -25,6 +26,7 @@ Window {
         id: __window_background
         anchors.fill: parent
         color: '#DDDDDD'
+        // 用于缩放的4边框
         InnerBorder {
             destWindow: ribbonWindow
             visible: ribbonWindow.visibility !== Window.Maximized;
@@ -53,17 +55,55 @@ Window {
             opacity: 1
         }
         Item {
-            id: __content // __content元素填充整个窗口
+            id: __content // __content元素填充窗口，为状态栏留出空间
             anchors.top: ribbonWindow.ribbon.bottom
-            anchors.bottom: parent.bottom
+            anchors.bottom: statusBar.top
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.leftMargin: 1
             anchors.rightMargin: 1
-            anchors.bottomMargin: 1
 
             DockSite {
                 id: __docksite
+            }
+        }
+        
+        // 状态栏组件
+        Rectangle {
+            id: statusBar
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            height: 24
+            color: DrTheme.Color.status_bg
+            border.color: DrTheme.Color.status_border
+            
+            RowLayout {
+                anchors.fill: parent
+                spacing: 10
+                
+                // 左侧状态信息
+                Text {
+                    id: statusBar_brief
+                    text: "就绪"
+                    color: DrTheme.Color.edit_text
+                    font.pixelSize: 12
+                    padding: 5
+                }
+                
+                // 右侧状态信息占位
+                Item {
+                    Layout.fillWidth: true
+                }
+                
+                // 右侧显示主题信息
+                Text {
+                    id: statusBar_mode
+                    text: DrTheme.isDark ? "深色模式" : "浅色模式"
+                    color: DrTheme.Color.status_text
+                    font.pixelSize: DrTheme.Font.status_text
+                    padding: 5
+                }
             }
         }
         Ribbon {

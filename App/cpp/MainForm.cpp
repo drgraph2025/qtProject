@@ -14,7 +14,7 @@ TMainForm::~TMainForm()
 
 QString TMainForm::onUIClick(const int tag, const QString message)
 {
-    drInfo("点击了UI元素：" << message);
+    // drInfo("点击了UI元素：" << message);
     if (message.contains("."))
     {
         QString type = message.split(".")[0];
@@ -36,6 +36,8 @@ QString TMainForm::onUIClick(const int tag, const QString message)
                 wssClient->sendMessage(json);
             }
         }
+    } else {
+        drInfo("未知的UI点击：" << message);
     }
     return "Success";
 }

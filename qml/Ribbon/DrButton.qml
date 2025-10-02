@@ -44,7 +44,7 @@ T.Button {
     property color colorBg: {   // 背景颜色
         if (enabled) {
             return control.down ? DrTheme.Color.button_down_bg : 
-                    control.hovered ? DrTheme.Color.button_hover_bg : DrTheme.Color.text_bg;
+                    control.hovered ? DrTheme.Color.button_hover_bg : DrTheme.Color.button_text_bg;
         } else {
             return DrTheme.HusButton.colorBgDisabled;
         }
