@@ -213,6 +213,7 @@ RibbonWindow {
     Rectangle {
         id: textInput
         anchors.fill: parent
+        property real progressValue: 0
         ColumnLayout {
             anchors.fill: parent
             spacing: 10 // 添加间距
@@ -222,6 +223,24 @@ RibbonWindow {
                 text: "Hello World"
                 fontColor: 'black'
                 font.pixelSize: 50
+            }
+            DrProgressBar {
+                id: progressBar
+                barHeight: 20
+                width: 200
+                value: textInput.progressValue  // 当前进度为50%
+            }
+            Timer {
+                interval: 100  // 每100ms更新一次
+                running: true
+                repeat: true
+                onTriggered: {
+                    if (textInput.progressValue < 1) {
+                        textInput.progressValue += 0.01;
+                    } else {
+                        textInput.progressValue = 0;
+                    }
+                }
             }
             DrTextArea {
                 id: textArea

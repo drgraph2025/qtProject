@@ -215,6 +215,7 @@ qt_add_qml_module(${PROJECT_NAME}
         $<$<BOOL:${DRGRAPH_APP}>:App/cpp/WebSocket.cpp>
         $<$<BOOL:${DRGRAPH_APP}>:App/cpp/WebSocket.h>
         QML_FILES qml/Ribbon/DrTextArea.qml
+        QML_FILES qml/Ribbon/DrProgressBar.qml
 )
 
 qt_add_resources(${PROJECT_NAME} "images"
