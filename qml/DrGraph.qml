@@ -242,6 +242,11 @@ RibbonWindow {
                     }
                 }
             }
+            DrComboBox {
+                id: comboBox
+                width: 200
+                model: ["选项1", "选项2", "选项3"]
+            }
             DrTextArea {
                 id: textArea
                 Layout.fillWidth: true
