@@ -200,6 +200,7 @@ qt_add_qml_module(${PROJECT_NAME}
         qml/Ribbon/DrTextArea.qml
         qml/Ribbon/DrProgressBar.qml
         qml/Ribbon/DrComboBox.qml
+        qml/Ribbon/DrDial.qml
 
     SOURCES
         $<$<BOOL:${WIN32}>:${DRGRAPH_RC_FILE}>
@@ -217,6 +218,7 @@ qt_add_qml_module(${PROJECT_NAME}
         $<$<BOOL:${DRGRAPH_APP}>:App/cpp/MainForm.h>
         $<$<BOOL:${DRGRAPH_APP}>:App/cpp/WebSocket.cpp>
         $<$<BOOL:${DRGRAPH_APP}>:App/cpp/WebSocket.h>
+        QML_FILES qml/Ribbon/DrDial.qml
 )
 
 qt_add_resources(${PROJECT_NAME} "images"
