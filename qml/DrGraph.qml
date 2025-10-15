@@ -6,12 +6,27 @@ import QtQuick.Controls.impl
 import DrGraph
 import './Ribbon'
 import "./Ribbon/utils.js" as Utils
+import DrUI.Custom
 
 RibbonWindow {        
     id: mainWindow
     width: 1500
     height: 850
     title: qsTr('Ribbon Demo')
+    
+    // 示例：使用自定义的MyPainter组件
+    Rectangle {
+        anchors.centerIn: parent
+        width: 200
+        height: 200
+        color: "#f0f0f0"
+        border.color: "#cccccc"
+        border.width: 1
+        
+        MyPainter {
+            anchors.fill: parent
+        }
+    }
 
     ribbon.toolBars: // 所有工具栏的配置
     [ // 工具栏列表

@@ -212,13 +212,13 @@ qt_add_qml_module(${PROJECT_NAME}
         cpp/main.cpp
         cpp/DrBackground.cpp cpp/DrBackground.h
         cpp/DrTree.cpp cpp/DrTree.h
+        App/cpp/myPainter.cpp App/cpp/myPainter.h
 
         # 条件编译源文件
         $<$<BOOL:${DRGRAPH_APP}>:App/cpp/MainForm.cpp>
         $<$<BOOL:${DRGRAPH_APP}>:App/cpp/MainForm.h>
         $<$<BOOL:${DRGRAPH_APP}>:App/cpp/WebSocket.cpp>
         $<$<BOOL:${DRGRAPH_APP}>:App/cpp/WebSocket.h>
-        QML_FILES qml/Ribbon/DrDial.qml
 )
 
 qt_add_resources(${PROJECT_NAME} "images"

@@ -48,7 +48,7 @@ int main(int argc, char *argv[])
     // imshow("1.png", image);
     // waitKey(0);
     QQmlApplicationEngine engine;
-    DrApp::initialize(&engine);
+    DrApp::initialize(&engine);;
 #if defined(DRGRAPH_APP)
     DrApp::MainWindow = new TMainForm;
 #endif
