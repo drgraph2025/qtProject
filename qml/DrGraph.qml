@@ -16,6 +16,7 @@ RibbonWindow {
     
     // 示例：使用自定义的MyPainter组件
     Rectangle {
+        id: myCanvas
         anchors.centerIn: parent
         width: 200
         height: 200
@@ -23,7 +24,8 @@ RibbonWindow {
         border.color: "#cccccc"
         border.width: 1
         
-        MyPainter {
+        PaintBox {
+            id: canvasControl
             anchors.fill: parent
         }
     }
@@ -225,6 +227,7 @@ RibbonWindow {
             }
         ]
     }
+ /*
     Rectangle {
         id: textInput
         anchors.fill: parent
@@ -290,6 +293,7 @@ RibbonWindow {
             }
         }
     }
+ */
     
     Component.onCompleted: {
         mainWindow.addLog('程序开始', 'warning')
@@ -303,7 +307,7 @@ RibbonWindow {
         }
         docksite.setParent(treeView, "panel_navigator")
         docksite.setParent(output, "panel_output")
-        docksite.setParent(textInput, "panel_center")
+        docksite.setParent(myCanvas, "panel_center")
         // textInput.anchors.fill: undefined
         // icon.iconUrl = "659.svg"; 
     }
