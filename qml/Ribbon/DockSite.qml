@@ -56,6 +56,10 @@ Rectangle { // DockSite
             if(config.type === 'DockPanel') { 
                 child.showAddButton = false  
                 child.tabType = DockPanel.Type_Default
+                // 支持从配置中设置showTabs属性，默认为true
+                if (config.hasOwnProperty('showTabs')) {
+                    child.showTabs = config.showTabs;
+                }
                 child.append({ title: config.title, name: config.name });
                 child.positionViewAtEnd(); 
             } else {

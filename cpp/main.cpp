@@ -13,6 +13,7 @@ clear; D:/Program/QT/Tools/mingw1310_64/bin/mingw32-make; d:/Qt/HuskarUI/output/
  */
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QQmlContext>
 #include <QQuickWindow>
 #include <QFileInfo>
 #include <QTimer>
@@ -50,10 +51,11 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     DrApp::initialize(&engine);;
 #if defined(DRGRAPH_APP)
-    DrApp::MainWindow = new TMainForm;
-#endif
-    // engine.rootContext()->setContextProperty("DrApp", this);
-    // CustomTheme::instance()->registerAll();
+    DrApp::MainWindow = new TMainForm(engine);
+    // 将TMainForm对象暴露给QML，命名为"mainWindow"
+    engine.rootContext()->setContextProperty("appMainWindow", DrApp::MainWindow);
+    drInfo("TMainForm对象已暴露给QML，命名为'appMainWindow'");
+#endif// CustomTheme::instance()->registerAll();
 
     const QUrl url("qrc:/DrGraph/qml/DrGraph.qml");
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,

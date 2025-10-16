@@ -93,3 +93,22 @@ QString DrApp::clickInQml(const int tag, const QString message) {
     onlyLogForQml_ToConsole(message, "QML", "info");
     return "No MainWindow, return default value";
 }
+
+void DrApp::notifyObjectLoaded(int index, const QString &objectName, QObject *object)
+{
+    if(DrApp::MainWindow)
+        DrApp::MainWindow->notifyObjectLoaded(index, objectName, object);
+    // drWarning(QString("收到QML通知：PaintBox组件已加载，索引: %1, objectName: %2").arg(index).arg(objectName));
+    
+    // // 立即查找并保存PaintBox对象
+    // QObject *paintBox = mMainWindow->findChild<QObject*>(objectName);
+    // if (paintBox) {
+    //     drInfo(QString("成功获取到%1对象").arg(objectName));
+    //     this->paintBox = paintBox;
+        
+    //     // 这里可以执行任何需要在PaintBox加载后进行的操作
+    //     drInfo("PaintBox对象已保存，可用于后续操作");
+    // } else {
+    //     drError(QString("通知后仍未找到%1对象").arg(objectName));
+    // }
+}

@@ -1,5 +1,6 @@
 #include "PaintBox.h"
 #include <QPainter>
+#include "DrLog.h"
 
 // 静态成员变量初始化，实现自动注册
 const int PaintBox::m_registration = PaintBox::registerMyPainterType();
@@ -46,6 +47,7 @@ void PaintBox::mousePressEvent(QMouseEvent *event) {
     m_isPressed = true;
     emit mousePositionChanged(m_mousePosition);
     emit isPressedChanged(true);
+    drInfo("PaintBox中鼠标按下位置: " << m_mousePosition.x() << ", " << m_mousePosition.y());
     
     // 在C++中直接绘制一个点（使用短线段表示）
     drawLine(m_mousePosition, m_mousePosition, Qt::black, 2);

@@ -1,17 +1,29 @@
 #ifndef DRGRAPH_MAINFORM_H
 #define DRGRAPH_MAINFORM_H
 #include <QObject>
+#include <QTimer>
+#include <QQmlApplicationEngine>
+#include <QWindow>
 #include "DrApp.h"
 class WebSocketClient;
 class TMainForm : public TForm
 {
-    WebSocketClient *wssClient;
+    Q_OBJECT
+    WebSocketClient *mWssClient;
+    QQmlApplicationEngine * mEngine;
+    QObject *paintBox; // 存储PaintBox对象的引用
+    QWindow *mMainWindow;
+private:
+    void getQMLObjects(); // 从QML中获取对象的方法
 
 public:
-    TMainForm();
+    TMainForm(QQmlApplicationEngine& engine);
     ~TMainForm();
 
     virtual QString onUIClick(const int tag, const QString message);
+    
+    // 由QML调用的方法，用于通知对象已加载
+    Q_INVOKABLE virtual void notifyObjectLoaded(int index, const QString &objectName, QObject *object = nullptr);
 };
 
 #endif

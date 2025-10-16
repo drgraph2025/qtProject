@@ -7,11 +7,13 @@
 #include "DrMacros.h"
 
 class TForm : public QObject {
-    Q_OBJECT    
+    Q_OBJECT
 public:
     TForm() {}
 
     virtual QString onUIClick(const int tag, const QString message);
+
+    virtual void notifyObjectLoaded(int index, const QString &objectName, QObject *object = nullptr) {}
 };
 
 class DR_EXPORT DrApp : public QObject
@@ -29,6 +31,7 @@ public:
     Q_INVOKABLE static QString libVersion();
     Q_INVOKABLE void logInQml(const QString message, const QString location, const QString type);
     Q_INVOKABLE QString clickInQml(const int tag, const QString message);
+    Q_INVOKABLE void notifyObjectLoaded(int index, const QString &objectName, QObject *object = nullptr);
 
     static DrApp *instance();
     static DrApp *create(QQmlEngine *, QJSEngine *);

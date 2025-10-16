@@ -50,7 +50,7 @@ Item {
     property Component addButtonDelegate: DrButton {
         id: __addButton
         iconSize: DrTheme.HusTabView.fontSize
-        iconSrc: DrIcon.PlusOutlined
+        iconSrc: DrTextIcon.PlusOutlined
         colorIcon: DrTheme.HusTabView.colorTabCloseHover
         background: Rectangle {
             radius: DrTheme.HusTabView.radiusButton
@@ -225,19 +225,19 @@ Item {
                 implicitWidth: control.tabSize == DrTabView.Size_Auto ? (__text.width + calcIconWidth) : __tabItem.tabFixedWidth
                 implicitHeight: Math.max(__icon.implicitHeight, __text.implicitHeight)
 
-                property int calcIconWidth: iconSource == 0 ? 0 : (__icon.implicitWidth + __tabItem.tabIconSpacing)
+                property int calcIconWidth: __icon.iconSource == 0 ? 0 : (__icon.implicitWidth + __tabItem.tabIconSpacing)
 
                 DrIcon {    // src
                     id: __icon
                     width: iconSource == 0 ? 0 : implicitWidth
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
-                    color: __tabItem.colorIcon
+                    // color: __tabItem.colorIcon
                     iconSize: __tabItem.iconSize
-                    src: __tabItem.iconSource
-                    verticalAlignment: Text.AlignVCenter
+                    src: __tabItem.iconSrc
+                    // verticalAlignment: Text.AlignVCenter
 
-                    Behavior on color { enabled: control.animationEnabled; ColorAnimation { duration: DrTheme.Primary.durationFast } }
+                    // Behavior on color { enabled: control.animationEnabled; ColorAnimation { duration: DrTheme.Primary.durationFast } }
                 }
 
                 Text {
@@ -260,6 +260,11 @@ Item {
                     __private.tabMaxWidth = 0;
                 __private.tabMaxWidth = Math.max(__private.tabMaxWidth, __tabItem.tabWidth);
             }
+            Component.onCompleted: {
+                 objectName = "tabButton_" + index
+                 if(DrApp)
+                     DrApp.notifyObjectLoaded(0, objectName, this)
+             }
             onClicked: __tabView.currentIndex = index;
 
             required property int index
@@ -403,12 +408,12 @@ Item {
                     anchors.left: parent.left
                     anchors.leftMargin: 5
                     anchors.verticalCenter: parent.verticalCenter
-                    color: __tabItem.colorText
+                    // color: __tabItem.colorText
                     iconSize: tabIconSize
                     src: tabIcon
-                    verticalAlignment: Text.AlignVCenter
+                    // verticalAlignment: Text.AlignVCenter
 
-                    Behavior on color { enabled: control.animationEnabled; ColorAnimation { duration: DrTheme.Primary.durationFast } }
+                    // Behavior on color { enabled: control.animationEnabled; ColorAnimation { duration: DrTheme.Primary.durationFast } }
                 }
 
                 Text {
@@ -487,6 +492,7 @@ Item {
 
     ListView {
         id: __tabView
+        objectName: "__tabView"
         width: {
             if (__private.isHorizontal) {
                 const maxWidth = control.width - (__addButtonLoader.width + 5) * (control.tabCentered ? 2 : 1);
@@ -647,6 +653,7 @@ Item {
 
     Item {
         id: __content
+        objectName: "__content"
         state: {
             switch (tabPosition) {
             case DrTabView.Position_Top: return 'top';
@@ -699,15 +706,17 @@ Item {
         ]
 
         Repeater {
+            objectName: "Repeater"
             model: __tabModel
             delegate: Loader {
-                id: __contentLoader
-                anchors.fill: parent
-                sourceComponent: contentDelegate
-                visible: __tabView.currentIndex === index
-                required property int index
-                required property var model
-            }
+                    id: __contentLoader
+                    objectName: "__contentLoader"
+                    anchors.fill: parent
+                    sourceComponent: contentDelegate
+                    visible: __tabView.currentIndex === index
+                    required property int index
+                    required property var model
+                }
         }
     }
 }

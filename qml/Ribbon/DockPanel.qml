@@ -38,6 +38,7 @@ Item {
     property int tabPosition: DrTabView.Position_Bottom
     property bool tabCentered: false
     property bool tabCardMovable: true
+    property bool showTabs: true    // 控制Tab栏的显示与隐藏
     property int defaultTabWidth: 80
     property int defaultTabHeight: DrTheme.HusTabView.fontSize + 16
     property int defaultTabSpacing: 2
@@ -45,8 +46,9 @@ Item {
     property int defaultHighlightWidth: __private.isHorizontal ? 30 : 20
 
     property Component contentDelegate: Rectangle { 
-            objectName: model.name
-            anchors.fill: parent }
+        objectName: model.name
+        anchors.fill: parent 
+    }
     property Component highlightDelegate: Item {
         Loader {
             id: __highlight
@@ -474,6 +476,7 @@ Item {
 
     ListView {
         id: __tabView
+        visible: showTabs
         width: {    // 宽度计算逻辑
             if (__private.isHorizontal) {
                 const maxWidth = control.width - (__addButtonLoader.width + 5) * (control.tabCentered ? 2 : 1);
@@ -666,7 +669,7 @@ Item {
                 name: 'top'
                 AnchorChanges {
                     target: __content
-                    anchors.top: __tabView.bottom
+                    anchors.top: __tabView.visible ? __tabView.bottom : control.top
                     anchors.bottom: control.bottom
                     anchors.left: control.left
                     anchors.right: control.right
@@ -677,7 +680,7 @@ Item {
                 AnchorChanges {
                     target: __content
                     anchors.top: control.top
-                    anchors.bottom: __tabView.top
+                    anchors.bottom: __tabView.visible ? __tabView.top : control.bottom
                     anchors.left: control.left
                     anchors.right: control.right
                 }
@@ -688,7 +691,7 @@ Item {
                     target: __content
                     anchors.top: control.top
                     anchors.bottom: control.bottom
-                    anchors.left: __tabView.right
+                    anchors.left: __tabView.visible ? __tabView.right : control.left
                     anchors.right: control.right
                 }
             },
@@ -699,7 +702,7 @@ Item {
                     anchors.top: control.top
                     anchors.bottom: control.bottom
                     anchors.left: control.left
-                    anchors.right: __tabView.left
+                    anchors.right: __tabView.visible ? __tabView.left : control.right
                 }
             }
         ]
@@ -713,6 +716,26 @@ Item {
                 visible: __tabView.currentIndex === index
                 required property int index
                 required property var model
+                // onLoaded: {
+                //     if (item) {
+                //         // 直接在Loader的item上设置objectName
+                //         item.objectName = "canvasItem_" + index
+                //         // 如果item有子对象，也为PaintBox设置objectName
+                //         if (item.children) {
+                //             for (var i = 0; i < item.children.length; i++) {
+                //                 var child = item.children[i];
+                //                 if (child.toString().includes("PaintBox")) {
+                //                     child.objectName = "dynamicPaintBoxControl_" + index
+                //                     console.log("已设置PaintBox的objectName: " + child.objectName)
+                //                     // 如果存在mainWindow对象，通知它组件已加载
+                //                     if (DrApp) {
+                //                             DrApp.notifyObjectLoaded(index, item.objectName)
+                //                         }
+                //                 }
+                //             }
+                //         }
+                //     }
+                // }
             }
         }
     }

@@ -14,21 +14,7 @@ RibbonWindow {
     height: 850
     title: qsTr('Ribbon Demo')
     
-    // 示例：使用自定义的MyPainter组件
-    Rectangle {
-        id: myCanvas
-        anchors.centerIn: parent
-        width: 200
-        height: 200
-        color: "#f0f0f0"
-        border.color: "#cccccc"
-        border.width: 1
-        
-        PaintBox {
-            id: canvasControl
-            anchors.fill: parent
-        }
-    }
+    // 画布组件已移至TabView的第一个页面中
 
     ribbon.toolBars: // 所有工具栏的配置
     [ // 工具栏列表
@@ -39,8 +25,8 @@ RibbonWindow {
                 {"text": "连接WSS", "iconSrc": "PushpinOutlined", "tag": 1, "message": "wss.connect"},
                 {"text": "断开WSS", "iconSrc": "FilterOutlined", "tag": 2, "message": "wss.disConnect"},
                 {"text": "浏览", "iconSrc": "SearchOutlined", "color": "red", "tag": 2, "message": "wss.dir"},
-                {"text": "打印", "iconSrc": "FilterOutlined", "beginGroup": true},
-                {"text": "预览", "iconSrc": "SearchOutlined"},
+                {"text": "getQML", "iconSrc": "FilterOutlined", "beginGroup": true, "tag": 3, "message": "debug.getqml"},
+                {"text": "清空日志", "iconSrc": "SearchOutlined", "tag": 4, "message": "system.clearlog"},
                 {"text": "邮件erq", "iconSrc": "FilterOutlined", "iconSize": 32,
                     "menus": [
                         {"text": "查找", "iconSrc": "SearchOutlined"},
@@ -212,13 +198,14 @@ RibbonWindow {
                     {
                         "name": "panel_center",
                         "title": "图1",
-                        "height": 0
+                        "height": 0,
+                        "showTabs": false
                     },
                     {
                         "name": "panel_output",
                         "title": "日志",
                         "height": 200
-                    }                    
+                    }
                 ]
             // },
             // {
@@ -295,6 +282,68 @@ RibbonWindow {
     }
  */
     
+    
+    // 添加TabView组件
+    DrTabView {
+        id: tabView
+        objectName: "tabView"
+        anchors.fill: parent
+        tabPosition: DrTabView.Position_Bottom
+        initModel: [
+            { title: "页面1" },
+            { title: "页面2" }
+        ]
+        contentDelegate: Item {
+            anchors.fill: parent
+            Rectangle {
+                anchors.fill: parent
+                color: "#f0f0f0"
+                // 在第一个页面中显示画布
+                Loader {
+                    visible: index === 0
+                    anchors.fill: parent
+                    sourceComponent: index === 0 ? canvasComponent : undefined
+                    // 恢复onLoaded事件，确保正确设置objectName
+                    onLoaded: {
+                        if (item) {
+                            // 直接在Loader的item上设置objectName
+                            item.objectName = "canvasItem_" + index
+                            // 如果item有子对象，也为PaintBox设置objectName
+                            if (item.children) {
+                                for (var i = 0; i < item.children.length; i++) {
+                                    var child = item.children[i];
+                                    if (child.toString().includes("PaintBox")) {
+                                        child.objectName = "dynamicPaintBoxControl_" + index
+                                        console.log("已设置PaintBox的objectName: " + child.objectName)
+                                        if (DrApp) 
+                                            DrApp.notifyObjectLoaded(index, child.objectName, child)                                        
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    Component {
+        id: canvasComponent
+        Rectangle {
+            id: myCanvas
+            anchors.fill: parent
+            color: "#ffffff"
+            border.color: "#cccccc"
+            border.width: 1
+            
+            PaintBox {
+                id: canvasControl
+                anchors.fill: parent
+                objectName: "dynamicPaintBoxControl_0"
+            }
+        }
+    }
+
     Component.onCompleted: {
         mainWindow.addLog('程序开始', 'warning')
 
@@ -307,7 +356,7 @@ RibbonWindow {
         }
         docksite.setParent(treeView, "panel_navigator")
         docksite.setParent(output, "panel_output")
-        docksite.setParent(myCanvas, "panel_center")
+        docksite.setParent(tabView, "panel_center")
         // textInput.anchors.fill: undefined
         // icon.iconUrl = "659.svg"; 
     }
@@ -371,6 +420,16 @@ cpp
     DrTextIcon.h
     DrTextIcon.FileSearchOutlined.cpp`
     }
+
+    function clearLog() {
+        if(!output)
+            return;
+        print("clearLog");
+        // 先清空lines数组，再设置text为空
+        while(output.lines.length > 0)
+            output.lines.shift();
+        output.text = "";
+    }
     function addLog(msg, type = "info") {
         if(!output)
             return;
@@ -381,31 +440,36 @@ cpp
         var levelPrefix = "";
         switch(type) {
             case "debug":
+            case "调试":
             // case QtDebugMsg:  // 如果你能访问 Qt 枚举
                 colorTag = "<font color='#00CED1'>";
-                levelPrefix = "[DEBUG]";
+                levelPrefix = "[调试]";
                 break;
             case "warning":
+            case "警告":
             // case QtWarningMsg:
                 colorTag = "<font color='#7A7A1C'>";
-                levelPrefix = "[WARNING]";
+                levelPrefix = "[警告]";
                 break;
             case "critical":
             case "error":
+            case "错误":
             // case QtCriticalMsg:
                 colorTag = "<font color='#FF0000'>";
-                levelPrefix = "[ERROR]";
+                levelPrefix = "[错误]";
                 break;
             case "fatal":
+            case "灾难":
             // case QtFatalMsg:
                 colorTag = "<font color='#800080'>";
-                levelPrefix = "[FATAL]";
+                levelPrefix = "[灾难]";
                 break;
             // case QtInfoMsg:
             case "info":
+            case "信息":
             default:
                 colorTag = "<font color='#008000'>";
-                levelPrefix = "[INFO]";
+                levelPrefix = "[信息]";
         }
         var fullMsg = colorTag + timeString + ":" + milliseconds + " " + levelPrefix + " " + msg + "</font>";
     
@@ -413,7 +477,9 @@ cpp
         while(output.lines.length > 100)
             output.lines.shift()
         output.text = output.lines.join("<br>")
-        // statusBar_brief.text = msg
-        // output.contentY = output.contentHeight - output.height
+        // if (output) {
+        //     output.contentY = 999999
+        // }
+        statusText = msg
     }
 }

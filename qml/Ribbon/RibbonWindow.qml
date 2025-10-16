@@ -13,6 +13,7 @@ Window {
     property alias dockSite: __docksite
     property alias ribbon: __ribbon
     property alias content: __content
+    property alias statusText: statusBar_brief.text
     property bool followThemeSwitch: true
     property bool initialized: false
     property bool isDesktopPlatform: Qt.platform.os === 'windows' ||

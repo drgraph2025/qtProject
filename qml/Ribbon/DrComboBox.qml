@@ -87,40 +87,40 @@ Rectangle {
         }
         
         // 确保文本显示正确
-        contentItem: Text {
-            // 改进文本显示逻辑，确保即使在第一次下拉前也能显示内容
-            text: {
-                // 优先使用displayText
-                if (control.displayText) return control.displayText;
+        // contentItem: Text {
+        //     // 改进文本显示逻辑，确保即使在第一次下拉前也能显示内容
+        //     text: {
+        //         // 优先使用displayText
+        //         if (control.displayText) return control.displayText;
                 
-                // 检查是否有有效索引和模型
-                if (control.currentIndex >= 0 && container.hasModel) {
-                    // 根据是否有textRole来获取文本
-                    if (control.textRole) {
-                        // 安全地访问对象属性
-                        return control.model[control.currentIndex][control.textRole] || "";
-                    } else {
-                        // 直接返回数组元素
-                        return control.model[control.currentIndex] || "";
-                    }
-                }
+        //         // 检查是否有有效索引和模型
+        //         if (control.currentIndex >= 0 && container.hasModel) {
+        //             // 根据是否有textRole来获取文本
+        //             if (control.textRole) {
+        //                 // 安全地访问对象属性
+        //                 return control.model[control.currentIndex][control.textRole] || "";
+        //             } else {
+        //                 // 直接返回数组元素
+        //                 return control.model[control.currentIndex] || "";
+        //             }
+        //         }
                 
-                // 如果没有选中项但有模型，尝试显示第一个项目
-                if (container.hasModel && control.currentIndex === -1) {
-                    if (control.textRole) {
-                        return control.model[0][control.textRole] || "";
-                    } else {
-                        return control.model[0] || "";
-                    }
-                }
+        //         // 如果没有选中项但有模型，尝试显示第一个项目
+        //         if (container.hasModel && control.currentIndex === -1) {
+        //             if (control.textRole) {
+        //                 return control.model[0][control.textRole] || "";
+        //             } else {
+        //                 return control.model[0] || "";
+        //             }
+        //         }
                 
-                return "";
-            }
-            color: DrTheme.Color.edit_text
-            font: control.font
-            elide: Text.ElideRight
-            verticalAlignment: Text.AlignVCenter
-        }        
+        //         return "";
+        //     }
+        //     color: DrTheme.Color.edit_text
+        //     font: control.font
+        //     elide: Text.ElideRight
+        //     verticalAlignment: Text.AlignVCenter
+        // }
         
         // 自定义下拉弹出框样式
         popup: Popup {

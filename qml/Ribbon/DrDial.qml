@@ -66,7 +66,7 @@ Item {
         handle: null
         
         // 使用Canvas自定义绘制背景、刻度和指示器
-        background: Canvas {
+        background: PaintBox {
             id: dialCanvas
             anchors.fill: parent
             rotation: 0  // 移除旋转，直接在代码中处理坐标系
