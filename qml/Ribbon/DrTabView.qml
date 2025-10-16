@@ -261,7 +261,7 @@ Item {
                 __private.tabMaxWidth = Math.max(__private.tabMaxWidth, __tabItem.tabWidth);
             }
             Component.onCompleted: {
-                 objectName = "tabButton_" + index
+                 objectName = "TabButton_" + index
                  if(DrApp)
                      DrApp.notifyObjectLoaded(0, objectName, this)
              }

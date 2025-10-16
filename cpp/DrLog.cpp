@@ -1,4 +1,5 @@
 #include <QGuiApplication>
+#include <QThread>
 #include "DrLog.h"
 
 DrLogStream globalLogStreamData;
@@ -89,11 +90,14 @@ void doOutput(QTextStream &os, QtMsgType type, QString file, int line, QString f
     fflush(stdout);
     if (globalLogStreamData.qmlRootObject)
     {
-        QString logText = QString("%1 @%2:%3 (%4)")
+        QString threadInfo = QString("thread:%1")
+                               .arg(reinterpret_cast<quintptr>(QThread::currentThread()));
+        QString logText = QString("%1 @%2:%3 (%4) [%5]")
                               .arg(str)
                               .arg(QFileInfo(file).fileName())
                               .arg(QString::number(line))
-                              .arg(function);
+                              .arg(function)
+                              .arg(threadInfo);
         QMetaObject::invokeMethod(globalLogStreamData.qmlRootObject, "addLog",
                                   Qt::AutoConnection,
                                   QVariant(logText),

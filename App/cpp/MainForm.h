@@ -5,6 +5,9 @@
 #include <QQmlApplicationEngine>
 #include <QWindow>
 #include "DrApp.h"
+
+#include "BaseGraphForm.h"
+
 class WebSocketClient;
 class TMainForm : public TForm
 {
@@ -13,8 +16,8 @@ class TMainForm : public TForm
     QQmlApplicationEngine * mEngine;
     QObject *paintBox; // 存储PaintBox对象的引用
     QWindow *mMainWindow;
-private:
-    void getQMLObjects(); // 从QML中获取对象的方法
+
+    std::vector<TBaseGraphForm *> mGraphForms;
 
 public:
     TMainForm(QQmlApplicationEngine& engine);

@@ -300,9 +300,8 @@ RibbonWindow {
                 color: "#f0f0f0"
                 // 在第一个页面中显示画布
                 Loader {
-                    visible: index === 0
                     anchors.fill: parent
-                    sourceComponent: index === 0 ? canvasComponent : undefined
+                    sourceComponent: canvasComponent
                     // 恢复onLoaded事件，确保正确设置objectName
                     onLoaded: {
                         if (item) {
@@ -313,7 +312,7 @@ RibbonWindow {
                                 for (var i = 0; i < item.children.length; i++) {
                                     var child = item.children[i];
                                     if (child.toString().includes("PaintBox")) {
-                                        child.objectName = "dynamicPaintBoxControl_" + index
+                                        child.objectName = "PaintBox_" + index
                                         console.log("已设置PaintBox的objectName: " + child.objectName)
                                         if (DrApp) 
                                             DrApp.notifyObjectLoaded(index, child.objectName, child)                                        
