@@ -5,6 +5,7 @@
 #include <QQmlApplicationEngine>
 #include <QWindow>
 #include "DrApp.h"
+#include <QVector>
 
 #include "BaseGraphForm.h"
 
@@ -12,13 +13,13 @@ class WebSocketClient;
 class TMainForm : public TForm
 {
     Q_OBJECT
+#ifdef DRGRAPH_WEBSOCKET
     WebSocketClient *mWssClient;
+#endif
     QQmlApplicationEngine * mEngine;
-    QObject *paintBox; // 存储PaintBox对象的引用
     QWindow *mMainWindow;
 
-    std::vector<TBaseGraphForm *> mGraphForms;
-
+    QVector<TBaseGraphForm *> mGraphForms;
 public:
     TMainForm(QQmlApplicationEngine& engine);
     ~TMainForm();

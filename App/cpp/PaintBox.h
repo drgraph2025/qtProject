@@ -9,7 +9,7 @@
 #include <QMouseEvent>
 #include <QVector>
 #include <functional>
-#include "DrMacros.h"
+#include "DrGraphDefs.h"
 
 // 定义绘制命令结构体
 enum DrawCommandType {

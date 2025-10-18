@@ -3,7 +3,7 @@
 
 #include <QtQuick/QQuickPaintedItem>
 
-#include "DrMacros.h"
+#include "DrGraphDefs.h"
 
 QT_FORWARD_DECLARE_CLASS(DrRectanglePrivate)
 

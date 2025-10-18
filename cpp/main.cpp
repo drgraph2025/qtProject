@@ -18,6 +18,7 @@ clear; D:/Program/QT/Tools/mingw1310_64/bin/mingw32-make; d:/Qt/HuskarUI/output/
 #include <QFileInfo>
 #include <QTimer>
 
+#include "App/cpp/Common/THelper.h"
 #include "DrApp.h"
 #include "DrLog.h"
 
@@ -41,6 +42,7 @@ int main(int argc, char *argv[])
     app.setWindowIcon(QIcon(":/DrGraph/resources/images/DrGraph.ico"));
     app.setApplicationDisplayName("DrGraph Application");
     app.setApplicationVersion(DrApp::libVersion());
+    THelper::InitApp(&app);
     QGuiApplication::setDesktopSettingsAware(true);
     // DrApp::applicationPath = QCoreApplication::applicationDirPath();
     drWarning(QGuiApplication::applicationDirPath());

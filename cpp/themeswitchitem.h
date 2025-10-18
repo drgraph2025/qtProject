@@ -4,7 +4,7 @@
 #include <QImage>
 #include <QQuickPaintedItem>
 
-#include "DrMacros.h"
+#include "DrGraphDefs.h"
 
 QT_FORWARD_DECLARE_CLASS(QPropertyAnimation)
 

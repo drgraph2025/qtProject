@@ -7,7 +7,7 @@
 #include <QtCore/QJsonObject>
 #include <QColor>
 
-#include "DrMacros.h"
+#include "DrGraphDefs.h"
 QT_FORWARD_DECLARE_CLASS(QWindow);
 QT_FORWARD_DECLARE_CLASS(QWidget);
 QT_FORWARD_DECLARE_CLASS(DrSystemThemeHelperPrivate);

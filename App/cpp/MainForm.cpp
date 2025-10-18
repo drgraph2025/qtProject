@@ -1,15 +1,19 @@
 #include "MainForm.h"
 #include "DrLog.h"
-#include "WebSocket.h"
 #include <QQmlApplicationEngine>
 #include <QQmlComponent>
 #include <QQuickItem>
 #include <QQuickView>
+#ifdef DRGRAPH_WEBSOCKET
+    #include "WebSocket.h"
+#endif  
 
 TMainForm::TMainForm(QQmlApplicationEngine& engine) : TForm()
 {
     mEngine = &engine;
+#ifdef DRGRAPH_WEBSOCKET
     mWssClient = new WebSocketClient(this);
+#endif
     drInfo("TMainForm初始化成功");
     mMainWindow = nullptr;
     // 延迟获取QML对象，确保QML已经完全加载
@@ -29,16 +33,14 @@ TMainForm::TMainForm(QQmlApplicationEngine& engine) : TForm()
 
 TMainForm::~TMainForm()
 {
+#ifdef DRGRAPH_WEBSOCKET
     delete mWssClient;
+#endif
 }
 
 void TMainForm::notifyObjectLoaded(int index, const QString &objectName, QObject *object)
 {
-    drWarning(QString("收到QML通知：对象已加载，索引: %1, objectName: %2").arg(index).arg(objectName));
-    
-    // 直接使用传入的object参数
     if (object) {
-        drInfo(QString("成功通过参数获取到%1对象").arg(objectName));
         TBaseGraphForm * destForm = nullptr;
         ITER(mGraphForms) {
             if((*it)->getIndex() == index) {
@@ -51,26 +53,20 @@ void TMainForm::notifyObjectLoaded(int index, const QString &objectName, QObject
             destForm->setIndex(index);
             mGraphForms.push_back(destForm);
         }
-        // 根据objectName判断是哪种对象，进行相应的处理
-        if (objectName.startsWith("PaintBox_")) {
+        if (objectName.startsWith("PaintBox_"))
             destForm->setPaintbox(dynamic_cast<PaintBox *>(object));
-            drInfo("objectName:" + objectName + " is a PaintBox: " + destForm->getPaintbox()->objectName());
-        }
-        else if (objectName.startsWith("TabButton_")) {
+        else if (objectName.startsWith("TabButton_")) 
             destForm->setTabButton(object);
-            drInfo("objectName:" + objectName + " is a TabButton: " + destForm->getTabButton()->objectName());
-        }
     } else {
         drWarning(QString("收到通知但object参数为空，objectName: %1").arg(objectName));
     }
 }
 QString TMainForm::onUIClick(const int tag, const QString message)
 {
-    // drInfo("点击了UI元素：" << message);
-    if (message.contains("."))
-    {
+    if (message.contains(".")) {
         QString type = message.split(".")[0];
         QString kind = message.split(".")[1];
+#ifdef DRGRAPH_WEBSOCKET
         if (type == "wss") {    // WebSocket
             if (kind == "connect")
                 mWssClient->connectToServer(QUrl("ws://192.168.10.11:8765"));
@@ -86,8 +82,9 @@ QString TMainForm::onUIClick(const int tag, const QString message)
                 json["data"] = payload;
                 mWssClient->sendMessage(json);
             }
-        }
-        else if (type == "system") {    // 系统命令
+        } else 
+#endif // DRGRAPH_WEBSOCKET
+        if (type == "system") {    // 系统命令
             if(kind == "clearlog") {    // 清除日志
                 // 添加空值检查，确保qmlRootObject已初始化
                 if(globalLogStreamData.qmlRootObject) {

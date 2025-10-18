@@ -21,6 +21,7 @@ PaintBox::PaintBox(QQuickItem *parent) :
 }
 
 void PaintBox::paint(QPainter *painter)  {
+    painter->setRenderHint(QPainter::Antialiasing);
     if (mOnPaint) 
         mOnPaint(painter);
 }

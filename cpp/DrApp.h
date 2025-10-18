@@ -4,7 +4,7 @@
 #include <QtQml/qqml.h>
 #include <QQmlApplicationEngine>
 
-#include "DrMacros.h"
+#include "DrGraphDefs.h"
 
 class TForm : public QObject {
     Q_OBJECT

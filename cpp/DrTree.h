@@ -8,7 +8,7 @@
 #include <QAbstractItemModel>
 #include <QModelIndex>
 #include <QQmlEngine>
-#include "DrMacros.h"
+#include "DrGraphDefs.h"
 
 class TreeItem : public QObject
 {
@@ -35,10 +35,8 @@ class TreeModel : public QAbstractItemModel
 {
     Q_OBJECT
     QML_NAMED_ELEMENT(TreeModel)
-    // PROPERTY_M_rW(QString, Content)
-    // Q_PROPERTY(QString radius WRITE setRadius)
     PROPERTY_W(QString, items)
-    Q_PROPERTY(QString items WRITE setitems NOTIFY itemsChanged FINAL)
+    // Q_PROPERTY(QString items WRITE setitems NOTIFY itemsChanged FINAL)
 public:
     Q_DISABLE_COPY_MOVE(TreeModel)
     explicit TreeModel(QObject *parent = nullptr);

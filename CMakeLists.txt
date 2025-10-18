@@ -6,6 +6,7 @@ set(DRUI_VERSION 0.4.4.0)
 project(DrGraph VERSION ${DRUI_VERSION} LANGUAGES CXX)
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
@@ -15,6 +16,26 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 17)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/../output/bin)
+
+# 启用并行编译
+include(ProcessorCount)
+ProcessorCount(N)
+if(NOT N EQUAL 0)
+    set(CMAKE_BUILD_PARALLEL_LEVEL ${N})
+    message(STATUS "并行编译: 使用 ${N} 个线程")
+endif()
+
+# 构建目录优化 - 减少I/O操作
+# set(CMAKE_OBJECT_PATH_MAX 100)
+# 添加预编译头文件支持
+# target_precompile_headers(${PROJECT_NAME} PRIVATE cpp/stable.h)
+
+# 禁用自动生成的MOC文件缓存
+# set_target_properties(${PROJECT_NAME} PROPERTIES AUTOMOC_MOC_OPTIONS "-M")
+
+# GCC/Clang编译器优化
+# set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pipe -Wall -Wextra")
+# set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -O3 -flto")
 
 find_package(Qt6 6.5 COMPONENTS Quick ShaderTools REQUIRED)
 qt_standard_project_setup(REQUIRES 6.5)
@@ -155,6 +176,11 @@ qt_add_executable(${PROJECT_NAME})
 option(DRGRAPH_APP "Enable DrGraph App features" ON)
 if(DRGRAPH_APP)
     target_compile_definitions(${PROJECT_NAME} PRIVATE DRGRAPH_APP)
+endif()
+
+option(DRGRAPH_OPENCV "Enable DrGraph OpenCV features" ON)
+if(DRGRAPH_OPENCV)
+    target_compile_definitions(${PROJECT_NAME} PRIVATE DRGRAPH_OPENCV)
     #设置opencv 路径，搜索opencv依赖项。 OpenCV的链接部分移动到 qt_add_executable() 之后
     #“Found OpenCV Windows Pack but it has no binaries compatible with your configuration.
     set(OpenCV_DIR D:/Qt/opencv-4.10.0/build/install/)
@@ -164,7 +190,11 @@ if(DRGRAPH_APP)
     #Opencv cmake的模块将这些数据保存在${OpenCV_INCLUDE_DIRS}、${OpenCV_LIBS}。这些数据在编译后的\opencv-build\install 文件夹中“OpenCVConfig.cmake”文件中有定义。
     include_directories(${OpenCV_INCLUDE_DIRS})
     target_link_libraries(${PROJECT_NAME} PRIVATE ${OpenCV_LIBS})
+endif()
 
+option(DRGRAPH_WEBSOCKET "Enable DrGraph WebSocket features" ON)
+if(DRGRAPH_WEBSOCKET)
+    target_compile_definitions(${PROJECT_NAME} PRIVATE DRGRAPH_WEBSOCKET)
     # 添加 WebSocket 支持
     find_package(Qt6 6.5 COMPONENTS WebSockets REQUIRED)
     target_link_libraries(${PROJECT_NAME} PRIVATE Qt6::WebSockets)
@@ -205,24 +235,29 @@ qt_add_qml_module(${PROJECT_NAME}
     SOURCES
         $<$<BOOL:${WIN32}>:${DRGRAPH_RC_FILE}>
         cpp/themeswitchitem.h cpp/themeswitchitem.cpp
-        cpp/DrMacros.h
+        cpp/DrGraphDefs.h
         cpp/DrLog.cpp cpp/DrLog.h
         cpp/DrTheme.cpp  cpp/DrTheme.h
         cpp/DrApp.cpp  cpp/DrApp.h
         cpp/main.cpp
         cpp/DrBackground.cpp cpp/DrBackground.h
         cpp/DrTree.cpp cpp/DrTree.h
-        App/cpp/PaintBox.cpp App/cpp/PaintBox.h
+        App/Cpp/PaintBox.cpp App/Cpp/PaintBox.h
+        App/Cpp/Common/THelper.cpp App/Cpp/Common/THelper.h
+        App/Cpp/Common/CbwXml.cpp App/Cpp/Common/CbwXml.h
+        App/Cpp/Common/TTypeConvert.cpp App/Cpp/Common/TTypeConvert.h
 
         # 条件编译源文件
-        $<$<BOOL:${DRGRAPH_APP}>:App/cpp/MainForm.cpp>
-        $<$<BOOL:${DRGRAPH_APP}>:App/cpp/MainForm.h>
-        $<$<BOOL:${DRGRAPH_APP}>:App/cpp/BaseGraphForm.cpp>
-        $<$<BOOL:${DRGRAPH_APP}>:App/cpp/BaseGraphForm.h>
-        $<$<BOOL:${DRGRAPH_APP}>:App/cpp/WebSocket.cpp>
-        $<$<BOOL:${DRGRAPH_APP}>:App/cpp/WebSocket.h>
-        $<$<BOOL:${DRGRAPH_APP}>:App/cpp/CbwObjects/CbwObject.cpp>
-        $<$<BOOL:${DRGRAPH_APP}>:App/cpp/CbwObjects/CbwObject.h>
+        $<$<BOOL:${DRGRAPH_APP}>:App/Cpp/MainForm.cpp>
+        $<$<BOOL:${DRGRAPH_APP}>:App/Cpp/MainForm.h>
+        $<$<BOOL:${DRGRAPH_APP}>:App/Cpp/BaseGraphForm.cpp>
+        $<$<BOOL:${DRGRAPH_APP}>:App/Cpp/BaseGraphForm.h>
+        $<$<BOOL:${DRGRAPH_WEBSOCKET}>:App/Cpp/WebSocket.cpp>
+        $<$<BOOL:${DRGRAPH_WEBSOCKET}>:App/Cpp/WebSocket.h>
+        $<$<BOOL:${DRGRAPH_APP}>:App/Cpp/CbwObjects/CbwObject.cpp>
+        $<$<BOOL:${DRGRAPH_APP}>:App/Cpp/CbwObjects/CbwObject.h>
+        $<$<BOOL:${DRGRAPH_APP}>:App/Cpp/CbwObjects/MetaUnit.cpp>
+        $<$<BOOL:${DRGRAPH_APP}>:App/Cpp/CbwObjects/MetaUnit.h>
 )
 
 qt_add_resources(${PROJECT_NAME} "images"
